@@ -1,0 +1,93 @@
+= Components
+
+== Toplevel
+
+image::figures/toplevel.png[align="center",title="Components on Toplevel",alt="Components on Toplevel"]
+
+.Ports on Toplevel
+[options="header"]
+|=============================
+| Signal Name | Direction | Description
+| o_tx | out | RS232 output line
+| i_rx | in | RS232 input line
+| i_ext | in | external trigger
+| o_glitch | out | (high-active) shot signal
+| clk | in | internal clock
+|=============================
+
+.Parameters for Toplevel
+[options="header"]
+|=============================
+| Parameter Name | Description
+| BAUDRATE | RS232 Baudrate to run on
+|=============================
+
+== RS232 Receiver (+uart_rx+)
+
+.Ports on +uart_rx+
+[options="header"]
+|=============================
+| Signal Name | Direction | Description
+| o_data[7:0]  | out | received 8-bit data
+| o_valid | out | DATA value is valid
+| i_rx | in | RS232 input line
+| clk | in | internal clock
+|=============================
+
+.Parameters for +uart_rx+
+[options="header"]
+|=============================
+| Parameter Name | Description
+| CLKDIV | internal clock frequency divided by BAUDRATE
+|=============================
+
+
+== RS232 Transmitter (+uart_tx+)
+
+.Ports on +uart_tx+
+[options="header"]
+|=============================
+| Signal Name | Direction | Description
+| i_data[7:0]  | in | 8-bit data to transmit
+| i_valid | in | DATA value is valid
+| o_busy | out | transmitter is still busy
+| o_tx | out | RS232 output line
+| clk | in | internal clock
+|=============================
+
+.Parameters for +uart_tx+
+[options="header"]
+|=============================
+| Parameter Name | Description
+| CLKDIV | internal clock frequency divided by BAUDRATE
+|=============================
+
+== User Interface (+uart_ui+)
+
+.Ports on +uart_ui+
+[options="header"]
+|=============================
+| Signal Name | Direction | Description
+| i_valid_rx | in | new 8-bit data from RX valid
+| i_data_reg[7:0] | in | new 8-bit data from RX itself
+| o_width_reg[15:0] | out | Glitch Pulse Width in (internal) Clock ticks
+| o_delay_reg[15:0] | out | Pulse Delay Time in (internal) Clock ticks
+| o_trigger_now | out | glitch immediately (triggerd by Software)
+| o_trigger_edge[1:0] | out | configure on which Edge the EXT trigger is active
+| clk | in | internal clock
+|=============================
+
+== Glitch Control (+glitchctrl+)
+
+.Ports on +glitchctrl+
+[options="header"]
+|=============================
+| Signal Name | Direction | Description
+| i_width_reg[15:0] | in | Glitch Pulse Width in (internal) Clock ticks
+| i_delay_reg[15:0] | in | Pulse Delay Time in (internal) Clock ticks
+| i_trigger_edge[1:0] | in | Configuration on which Edge the EXT trigger is active
+| i_trigger_now | in | glitch immediately (triggerd by Software)
+| o_glitch | out | (high-active) shot signal
+| clk | in | internal clock
+|=============================
+

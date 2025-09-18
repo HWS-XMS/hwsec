@@ -1,0 +1,9 @@
+digraph rstseq{
+   rankdir="LR";
+   edge[splines="curved"];
+   R1 [label="'R'"];
+   R2 [label="'R'"];
+   R3 [label="'R'"];
+   R1 -> R2;
+   R2 -> R3;
+}

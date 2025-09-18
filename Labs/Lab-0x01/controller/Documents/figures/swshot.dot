@@ -1,0 +1,7 @@
+digraph swshot{
+   rankdir="LR";
+   edge[splines="curved"]
+   "'R'" -> "'W'";
+   "'W'" -> "'T'";
+   "'T'" -> "'R'" [style=dotted];
+}

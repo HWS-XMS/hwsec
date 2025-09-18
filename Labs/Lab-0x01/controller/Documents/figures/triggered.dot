@@ -1,0 +1,9 @@
+digraph triggered{
+   rankdir="LR";
+   edge[splines="curved"]
+   "'R'" -> "'D'";
+   "'R'" -> "'W'";
+   "'D'" -> "'W'";
+   "'W'" -> "'C'";
+   "'C'" -> "'R'" [style=dotted];
+}

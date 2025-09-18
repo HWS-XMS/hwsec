@@ -1,0 +1,22 @@
+digraph toplevel{
+    rankdir="LR";
+    {node [shape=box]
+        uart_rx
+        uart_tx
+        uart_ui
+        glitchctrl
+    }
+    {node [shape=none]
+        RX
+        TX
+        EXT
+        GLITCH
+    }
+    RX -> uart_rx;
+    uart_tx -> TX;
+    uart_rx -> uart_ui;
+    uart_ui -> uart_tx;
+    uart_ui -> glitchctrl;
+    EXT -> glitchctrl;
+    glitchctrl -> GLITCH;
+}

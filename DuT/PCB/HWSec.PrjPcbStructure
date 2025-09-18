@@ -1,0 +1,3 @@
+Record=TopLevelDocument|FileName=Device-Under-Test.SchDoc|SheetNumber=1
+Record=NoMainPathDocument|SourceDocument=Device-Under-Test.SchDoc|FileName=Power-Supply.SchDoc|SheetNumber=3
+Record=NoMainPathDocument|SourceDocument=Device-Under-Test.SchDoc|FileName=USB-Bridge.SchDoc|SheetNumber=2

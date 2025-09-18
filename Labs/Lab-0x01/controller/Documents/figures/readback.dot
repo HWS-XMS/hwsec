@@ -1,0 +1,12 @@
+digraph readback{
+   rankdir="LR";
+   edge[splines="curved"]
+   "'R'" -> "'D'";
+   "'R'" -> "'W'";
+   "'D'" -> "'W'";
+   "'W'" -> "'C'";
+   "'C'" -> "'R'" [style=dotted];
+   "'C'" -> "'S'" [style=dotted];
+   "'S'" -> "'S'" [style=dotted];
+   "'S'" -> "'R'" [style=dotted];
+}

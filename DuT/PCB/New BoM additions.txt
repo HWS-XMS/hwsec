@@ -1,0 +1,6 @@
+Additional components to power each IC with a separate 3.3V rail:
+
+Designator		Component		Description			Quantity		Mouser Link
+
+C12..C15		C 0603 1uF						4			https://www.mouser.de/ProductDetail/187-CL10A105KO8NNND
+U3, U4			TLV74033PDBVR		3.3V LDO, SOT-23-5		2			https://www.mouser.de/ProductDetail/595-TLV74033PDBVR

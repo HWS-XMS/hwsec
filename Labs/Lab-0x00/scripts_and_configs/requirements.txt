@@ -1,0 +1,10 @@
+matplotlib
+numpy
+pyserial
+tqdm
+PyQt5
+pyusb
+pyvisa
+pyvisa-py
+psutil
+zeroconf

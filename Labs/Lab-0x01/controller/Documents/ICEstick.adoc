@@ -1,0 +1,18 @@
+= ICEstick Evaluation Kit Usage
+
+== fancy LED usage
+
+The ICEstick has a couple of LEDs for free Usage - four (D1..D4) in Red, and one (D5) in Green - on Board.
+This offers the possibility to use the LEDs for Status Information.
+
+.LED Overview
+[options="header"]
+|=============================
+| LED | Color | Status | Description
+| D5 | Green | off | no configuration, "disarmed"
+|    | | on | configured, waiting for external Trigger
+| D1..D4 | Red | all off | still no Trigger executed
+| | Red | one on | at least one Trigger executed
+| | Red | rotating | actively executing external Trigger
+|=============================
+

@@ -1,0 +1,139 @@
+= User Interface
+
+== Commands
+
+.Command Overview
+[options="header"]
+|=============================
+| ASCII code | Pay Load | Feed Back | Description
+| \'R'  | - | - | Reset
+| \'W'  | 2 Byte | - | Set Pulse Width
+| \'D'  | 2 Byte | - | Set Pulse Delay
+| \'C'  | 2 Byte | - | Configure Mode
+| \'T'  | -  | - | Trigger
+| \'B'  | -  | 9 Byte | Read Back Configuration
+| \'S'  | -  | 3 Byte | Read Back Shot Counter
+|=============================
+
+
+The pay load contains 2 Bytes, or 16 Bits, and is transmitted with the most-significant Byte first.
+
+
+=== \'R' - Command
+
+Reset all register content to the (empty) default configuration.
+This command has no Pay load.
+
+
+=== \'W' - Command
+
+Set the Pulse Width regarding time base.
+The Pay load contains a natural number as multiple of the time base.
+
+.\'W' - Command Pay Load
+[options="header"]
+|=========================
+| Bit Position | Description
+| 15 .. 0  | positive number (greater than zero)
+|=============================
+
+
+=== \'D' - Command
+
+Set the Pulse Delay regarding time base.
+The Pay load contains a natural number as multiple of the time base.
+
+.\'D' - Command Pay Load
+[options="header"]
+|=========================
+| Bit Position | Description
+| 15 .. 0  | positive number (greater than zero)
+|=============================
+
+
+=== \'C' - Command
+
+Set the Trigger Configuration.
+The Pay load contains a Bit Field with meanings below.
+
+.\'C' - Command Pay Load
+[options="header"]
+|=========================
+| Bit Position | Description
+| 15 .. 3 | -reserved-
+| 2 | shot once, than stop (Single-shot)
+| 1 .. 0 | \'00' - software triggered only
+| | \'01' - external triggered at rising edge
+| | \'10' - external triggered at falling edge
+| | \'11' - external triggered at both edges
+|=============================
+
+
+=== \'T' - Command
+
+Trigger one Pulse regarding the \'W' configuration once.
+This command can be assumed as a Software-triggered Single-Shot and has no Pay load.
+
+=== \'B' - Command
+
+Send back current configured Values from \'D', \'W' and \'C' commands.
+
+.\'B' - Command Feed Back
+[options="header"]
+|=========================
+| Byte Position | Description
+| 1 | Character \'D'
+| 2 | MSB Delay Register
+| 3 | LSB Delay Register
+| 4 | Character \'W'
+| 5 | MSB Width Register
+| 6 | LSB Width Register
+| 7 | Character \'C'
+| 8 | MSB Configuration Register
+| 9 | LSB Configuration Register
+|=============================
+
+=== \'S' - Command
+
+Send back current number of Glitches which are already shoted in actual configuration.
+
+.\'S' - Command Feed Back
+[options="header"]
+|=========================
+| Byte Position | Description
+| 1 | Character \'S'
+| 2 | MSB Shot Counter
+| 3 | LSB Shot Counter
+|=========================
+
+== Use Cases
+
+=== Reset
+
+When something went wrong it is possible to reset the internal Finite State Machine by sending at least three \'R' - Commands.
+\'R' can be applied (nearly) anytime.
+
+image::figures/rstseq.png[align="center",title="Reset Sequence",alt="Reset Sequence"]
+
+=== Software-triggered Event
+
+To control the Device by software, use a \'R', \'W' and \'T' Sequence.
+
+image::figures/swshot.png[align="center",title="Software Shot",alt="Software Shot"]
+
+=== Hardware-triggered Events
+
+Run the Device by Hardware Configuration, use a \'R', \'D', \'W' and \'C' Sequence.
+
+image::figures/triggered.png[align="center",title="Hardware Shots",alt="Hardware Shots"]
+
+=== Read Back
+
+Sometimes it is useful to read back all configured values with \'B' - Command.
+Or, to read back current activity with \'S' - Command.
+
+\'B' and \'S' can be applied (nearly) anytime; e.g.:
+
+image::figures/readback.png[align="center",title="Read Back",alt="Read Back"]
+
+

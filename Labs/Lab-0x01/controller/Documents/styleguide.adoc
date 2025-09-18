@@ -1,0 +1,95 @@
+= Verilog Coding Guidelines
+
+Coding Style plays a very important role for any design flow.
+Logic that is generated from synthesis tolls depends highly on the code that is written.
+A badly formed code would generally create bad logic.
+As the saying goes, "Garbage in, Garbage out".
+There are certain guidelines to follow when it comes to coding style.
+By following thes guide lines, a constant, good coding style can be attained.
+By having a good coding style, synthesis results are optimal.
+
+== General Design Guidelines
+
+=== Verilog Module and File Conventions
+
+==== Style
+
+Module name should be descriptive.
+
+==== Rule
+
+Module names must be 24 characters max should be descriptive.
+
+==== Rule
+
+Module names must be unique within an design.
+
+=== Design File names must follow standard conventions
+
+==== Rule
+
+Verilog files must have a .v suffix.
+
+==== Rule
+
+Verilog design files must contain exactly one module.
+
+==== Rule
+
+The file name must be the name of the Verilog module.
+
+=== Include File names must follow standard conventions and must be unique.
+
+==== Rule
+
+Include files must have a .vh suffix.
+
+==== Rule
+
+Include files must contain only 'defines and function statements.
+
+=== Naming
+
+==== Rule
+
+Use all-captital names for 'defines.
+
+==== Rule
+
+Use writing for Mnemonics, OpCodes and PROPER names as the occures in the referenced documents.
+
+==== Rule
+
+Use lower_snake_case for all other names.
+
+==== Rule
+
+Use the following conventions for name prefix of global signals:
+
+* clk_  clock,
+* rst_  reset
+
+==== Rule
+
+Use the following conventions for name prefix of port types:
+
+* io_   bidirectional,
+* o_    outputs,
+* i_    inputs
+
+==== Rule
+
+Use the following conventions for name prefix of wires, registers, instantiations.
+
+* r_    registered,
+* w_    wire,
+* u_    instantiation
+
+==== Rule
+
+Use the following suffix conventions for naming activities.
+
+* _n    low-active
+* _en   low-active enabling
+* _stb  strobing
+* _<clock> refering a clock domain

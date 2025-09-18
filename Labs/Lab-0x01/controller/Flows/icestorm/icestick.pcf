@@ -1,0 +1,45 @@
+#   ------------    RS-232      ---------------------------------------
+
+set_io --warn-no-port DCD 1
+set_io --warn-no-port DSR 2
+set_io --warn-no-port DTR 3
+set_io --warn-no-port CTS 4
+set_io --warn-no-port RTS 7
+set_io o_tx  8
+set_io i_rx  9
+
+#   ------------    top row     ---------------------------------------
+
+#set_io --warn-no-port pin112 112
+set_io i_ext 112
+set_io --warn-no-port top113 113
+set_io --warn-no-port top114 114
+set_io --warn-no-port top115 115
+set_io --warn-no-port top116 116
+set_io --warn-no-port top117 117
+set_io --warn-no-port top118 118
+set_io --warn-no-port top119 119
+
+#   ------------    bottom row  ---------------------------------------
+
+#set_io --warn-no-port bottom62 62
+set_io o_glitch 62
+set_io --warn-no-port bottom61 61
+set_io --warn-no-port bottom60 60
+set_io --warn-no-port bottom56 56
+set_io --warn-no-port bottom48 48
+set_io --warn-no-port bottom47 47
+set_io --warn-no-port bottom45 45
+set_io --warn-no-port bottom44 44
+
+#   ------------    LED map     ---------------------------------------
+
+set_io o_red_led[1] 99
+set_io o_red_led[2] 98
+set_io o_red_led[3] 97
+set_io o_red_led[4] 96
+set_io o_green_led 95
+
+#   ------------    globals     ---------------------------------------
+
+set_io clk 21
